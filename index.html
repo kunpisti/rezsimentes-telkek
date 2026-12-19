@@ -72,6 +72,10 @@ form input,form select,form textarea{width:100%;padding:12px;border:1px solid #c
 .close{position:absolute;top:12px;right:14px;background:#14532d;color:#fff;border:0;width:38px;height:38px;border-radius:50%;font-size:20px;cursor:pointer}
 footer{background:#14532d;color:#e7f5e9;text-align:center;padding:30px 18px}
 footer a{color:#fbbf24}
+.privacy{max-width:860px;margin:26px auto 0;text-align:left;font-size:14px;line-height:1.65;color:#d9f2df}
+.privacy h2{font-size:20px;color:#fff;margin-bottom:10px}
+.privacy p{margin:8px 0}
+.privacy a{color:#fbbf24;text-decoration:underline}
 .ok{display:none;background:#dcfce7;border-radius:12px;padding:16px;font-weight:600}
 .checks{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:6px}
 .checks label{font-weight:400;display:flex;align-items:center;gap:6px}
@@ -178,7 +182,7 @@ footer a{color:#fbbf24}
 <label><input type="checkbox" name="kozmu" value="nem tudom"> Nem tudom</label>
 </div></div>
 <div><label>Megjegyzés <span class="req">*</span><textarea name="megjegyzes" required rows="3" placeholder="Bármi, amit érdemes tudnom a telekről"></textarea></label></div>
-<label style="font-weight:400"><input type="checkbox" required style="width:auto"> Elfogadom az adatkezelést, és hozzájárulok, hogy Kun István a megkeresésemre válaszoljon. <span class="req">*</span></label>
+<label style="font-weight:400"><input type="checkbox" required style="width:auto"> Elfogadom az <a href="#adatkezeles">adatkezelési tájékoztatót</a>, és hozzájárulok, hogy Kun István a megkeresésemre válaszoljon. <span class="req">*</span></label>
 <button class="btn gold" type="submit">Telek ajánlat elküldése</button>
 <div class="ok" id="telek-ok">Köszönöm! Megkaptam a telek adatlapját, hamarosan kereslek a részletekkel. – Kun István</div>
 </form>
@@ -201,14 +205,25 @@ Az egész ország területén dolgozunk.</p>
 <div><label>E-mail <span class="req">*</span><input name="email" required type="email" autocomplete="email"></label></div>
 <div><label>Melyik ajánlat érdekel?<select name="ajanlat" id="fAjanlat"><option value="">Még nem tudom</option></select></label></div>
 <div><label>Üzenet (nem kötelező)<textarea name="uzenet" rows="3"></textarea></label></div>
-<label style="font-weight:400"><input type="checkbox" required style="width:auto"> Elfogadom az adatkezelést, és hozzájárulok, hogy Kun István a megkeresésemre válaszoljon. <span class="req">*</span></label>
+<label style="font-weight:400"><input type="checkbox" required style="width:auto"> Elfogadom az <a href="#adatkezeles">adatkezelési tájékoztatót</a>, és hozzájárulok, hogy Kun István a megkeresésemre válaszoljon. <span class="req">*</span></label>
 <button class="btn" type="submit">Visszahívást kérek</button>
 <div class="ok" id="ok">Köszönöm! Megkaptam az üzeneted, hamarosan kereslek. – Kun István</div>
 </form>
 </section>
 </div>
 
-<footer>Kun István | Fiókvezető – Rezsimentor Hungary Zrt. · <a href="tel:+36202863061">+36 20 286 3061</a> · rezsimenteskeszhaz@gmail.com<br>Rezsimentes ECO Készházak – közel nulla rezsi, kulcsrakészen.</footer>
+<footer>
+<p>Kun István | Fiókvezető – Rezsimentor Hungary Zrt. · <a href="tel:+36202863061">+36 20 286 3061</a> · <a href="mailto:rezsimenteskeszhaz@gmail.com">rezsimenteskeszhaz@gmail.com</a><br>Rezsimentes ECO Készházak – közel nulla rezsi, kulcsrakészen.</p>
+<section class="privacy" id="adatkezeles" aria-labelledby="adatkezeles-cim">
+<h2 id="adatkezeles-cim">Adatkezelési tájékoztató</h2>
+<p><strong>Adatkezelő:</strong> Kun István, fiókvezető – Rezsimentor Hungary Zrt. Kapcsolat: <a href="mailto:rezsimenteskeszhaz@gmail.com">rezsimenteskeszhaz@gmail.com</a>, <a href="tel:+36202863061">+36 20 286 3061</a>.</p>
+<p><strong>Milyen adatokat kérünk?</strong> Az űrlapokon megadott nevet, telefonszámot, e-mail címet, az érdeklődés vagy a felajánlott telek adatait és az üzenet tartalmát.</p>
+<p><strong>Mire használjuk?</strong> Kizárólag a megkeresés megválaszolására, visszahívásra, tájékoztatásra és az ajánlat vagy telekfelajánlás egyeztetésére. Az adatkezelés jogalapja az érintett hozzájárulása, amelyet az űrlap elküldésével és az adatkezelési jelölőnégyzet bejelölésével ad meg.</p>
+<p><strong>Ki fér hozzá?</strong> Az adatokat Kun István kezeli. Az űrlapok technikai továbbítását a Web3Forms szolgáltatás végzi adatfeldolgozóként; az üzenet a rezsimenteskeszhaz@gmail.com postaládába érkezik. Az adatokat marketingcélból nem adjuk át harmadik félnek.</p>
+<p><strong>Meddig őrizzük?</strong> A megkeresés lezárásáig, illetve a hozzájárulás visszavonásáig. A hozzájárulás bármikor, indokolás nélkül visszavonható a fenti e-mail címen.</p>
+<p><strong>Milyen jogaid vannak?</strong> Kérhetsz tájékoztatást az adataid kezeléséről, kérheted azok helyesbítését, törlését, kezelésük korlátozását, és tiltakozhatsz az adatkezelés ellen. Panasszal a Nemzeti Adatvédelmi és Információszabadság Hatósághoz is fordulhatsz.</p>
+</section>
+</footer>
 
 <div id="modal"><div class="modal-in">
 <button class="close" onclick="bezar()" aria-label="Bezárás">×</button>
