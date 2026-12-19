@@ -73,6 +73,11 @@ form input,form select,form textarea{width:100%;padding:12px;border:1px solid #c
 footer{background:#14532d;color:#e7f5e9;text-align:center;padding:30px 18px}
 footer a{color:#fbbf24}
 .ok{display:none;background:#dcfce7;border-radius:12px;padding:16px;font-weight:600}
+.checks{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:6px}
+.checks label{font-weight:400;display:flex;align-items:center;gap:6px}
+.checks input{width:auto;margin:0}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:560px){.form-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -145,7 +150,37 @@ footer a{color:#fbbf24}
 <p>Országszerte keresünk építési telkeket, amelyekre Rezsimentes ECO készházat tervezünk, és a telket a rá tervezett házzal együtt értékesítjük. Így a vevő nem üres telket lát, hanem egy kész otthont képzelhet el rajta – ez a telek eladását is megkönnyítheti.</p>
 <p><strong>Amiért cserébe nem kérünk jutalékot:</strong> azért, hogy házat tervezhetünk a telkedre, az eladásért nem számítunk fel jutalékot. Neked ez nem kerül semmibe, mi pedig újabb családnak tervezhetünk közel rezsimentes otthont.</p>
 <p>Ha van eladó telked, vagy tudsz olyanról, amelyik gazdát keres, jelentkezz – megbeszéljük a részleteket személyesen.</p>
-<p style="margin-top:16px"><a class="btn gold" href="#kapcsolat">Jelentkezem a telkemmel</a> <a class="btn" href="tel:+36202863061">📞 +36 20 286 3061</a></p>
+<p style="margin-top:16px"><a class="btn" href="tel:+36202863061">📞 +36 20 286 3061</a></p>
+<h3 id="telek-adatlap" style="margin:24px 0 8px;color:#14532d">📋 Telek adatlap</h3>
+<p style="margin-bottom:14px">Töltsd ki a telek adatait, és visszahívlak a részletekkel. A <span class="req">*</span> jelölt mezők kitöltése kötelező:</p>
+<form id="telek-urlap">
+<div class="form-grid">
+<div><label>Név <span class="req">*</span><input name="nev" required autocomplete="name"></label></div>
+<div><label>Telefonszám <span class="req">*</span><input name="telefon" required type="tel" autocomplete="tel"></label></div>
+</div>
+<div><label>E-mail <span class="req">*</span><input name="email" required type="email" autocomplete="email"></label></div>
+<div class="form-grid">
+<div><label>Település <span class="req">*</span><input name="telepules" required placeholder="pl. Lázi"></label></div>
+<div><label>Helyrajzi szám (hrsz, nem kötelező)<input name="hrsz" placeholder="pl. 197"></label></div>
+</div>
+<div class="form-grid">
+<div><label>Telekméret, m² (nem kötelező)<input name="telekmeret" type="number" min="0" inputmode="numeric" placeholder="pl. 900"></label></div>
+<div><label>Ár, Ft (nem kötelező)<input name="ar" type="number" min="0" inputmode="numeric" placeholder="pl. 15000000"></label></div>
+</div>
+<div><label>Közművek a telken (nem kötelező)</label>
+<div class="checks">
+<label><input type="checkbox" name="kozmu" value="víz"> Víz</label>
+<label><input type="checkbox" name="kozmu" value="villany"> Villany</label>
+<label><input type="checkbox" name="kozmu" value="csatorna"> Csatorna</label>
+<label><input type="checkbox" name="kozmu" value="gáz"> Gáz</label>
+<label><input type="checkbox" name="kozmu" value="nincs közmű"> Nincs közmű</label>
+<label><input type="checkbox" name="kozmu" value="nem tudom"> Nem tudom</label>
+</div></div>
+<div><label>Megjegyzés (nem kötelező)<textarea name="megjegyzes" rows="3" placeholder="Bármi, amit érdemes tudnom a telekről"></textarea></label></div>
+<label style="font-weight:400"><input type="checkbox" required style="width:auto"> Elfogadom az adatkezelést, és hozzájárulok, hogy Kun István a megkeresésemre válaszoljon. <span class="req">*</span></label>
+<button class="btn gold" type="submit">Telek ajánlat elküldése</button>
+<div class="ok" id="telek-ok">Köszönöm! Megkaptam a telek adatlapját, hamarosan kereslek a részletekkel. – Kun István</div>
+</form>
 </section>
 
 <section class="box">
@@ -234,6 +269,21 @@ document.getElementById('urlap').addEventListener('submit',async e=>{
  const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body)});
  const j=await r.json();
  if(j.success){ok.style.display='block';e.target.reset();}else{alert('Hiba történt, kérlek hívj: +36 20 286 3061');}
+});
+document.getElementById('telek-urlap').addEventListener('submit',async e=>{
+ e.preventDefault();const f=new FormData(e.target);
+ const kozmu=f.getAll('kozmu').join(', ');
+ const body={access_key:'25df091d-cf1b-4262-a52c-145188d5861c',
+  subject:'Telek ajánlat – '+(f.get('telepules')||''),
+  from_name:'Rezsimentes Telkek oldal – Telek adatlap',
+  nev:f.get('nev'),telefon:f.get('telefon'),email:f.get('email'),
+  telepules:f.get('telepules'),hrsz:f.get('hrsz')||'—',
+  telekmeret_m2:f.get('telekmeret')||'—',ar_ft:f.get('ar')||'—',
+  kozmuvek:kozmu||'—',megjegyzes:f.get('megjegyzes')||'—'};
+ const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body)});
+ const j=await r.json();
+ if(j.success){document.getElementById('telek-ok').style.display='block';e.target.reset();}
+ else{alert('Hiba történt, kérlek hívj: +36 20 286 3061');}
 });
 </script>
 </body>
