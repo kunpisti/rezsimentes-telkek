@@ -152,7 +152,7 @@ footer a{color:#fbbf24}
 <p>Ha van eladó telked, vagy tudsz olyanról, amelyik gazdát keres, jelentkezz – megbeszéljük a részleteket személyesen.</p>
 <p style="margin-top:16px"><a class="btn" href="tel:+36202863061">📞 +36 20 286 3061</a></p>
 <h3 id="telek-adatlap" style="margin:24px 0 8px;color:#14532d">📋 Telek adatlap</h3>
-<p style="margin-bottom:14px">Töltsd ki a telek adatait, és visszahívlak a részletekkel. A <span class="req">*</span> jelölt mezők kitöltése kötelező:</p>
+<p style="margin-bottom:14px">Töltsd ki a telek adatait, és visszahívlak a részletekkel. Minden mező kitöltése kötelező (<span class="req">*</span>):</p>
 <form id="telek-urlap">
 <div class="form-grid">
 <div><label>Név <span class="req">*</span><input name="nev" required autocomplete="name"></label></div>
@@ -161,13 +161,13 @@ footer a{color:#fbbf24}
 <div><label>E-mail <span class="req">*</span><input name="email" required type="email" autocomplete="email"></label></div>
 <div class="form-grid">
 <div><label>Település <span class="req">*</span><input name="telepules" required placeholder="pl. Lázi"></label></div>
-<div><label>Helyrajzi szám (hrsz, nem kötelező)<input name="hrsz" placeholder="pl. 197"></label></div>
+<div><label>Helyrajzi szám (hrsz) <span class="req">*</span><input name="hrsz" required placeholder="pl. 197"></label></div>
 </div>
 <div class="form-grid">
-<div><label>Telekméret, m² (nem kötelező)<input name="telekmeret" type="number" min="0" inputmode="numeric" placeholder="pl. 900"></label></div>
-<div><label>Ár, Ft (nem kötelező)<input name="ar" type="number" min="0" inputmode="numeric" placeholder="pl. 15000000"></label></div>
+<div><label>Telekméret, m² <span class="req">*</span><input name="telekmeret" required type="number" min="0" inputmode="numeric" placeholder="pl. 900"></label></div>
+<div><label>Ár, Ft <span class="req">*</span><input name="ar" required type="number" min="0" inputmode="numeric" placeholder="pl. 15000000"></label></div>
 </div>
-<div><label>Közművek a telken (nem kötelező)</label>
+<div><label>Közművek a telken <span class="req">*</span> (legalább egyet jelölj be)</label>
 <div class="checks">
 <label><input type="checkbox" name="kozmu" value="víz"> Víz</label>
 <label><input type="checkbox" name="kozmu" value="villany"> Villany</label>
@@ -176,7 +176,7 @@ footer a{color:#fbbf24}
 <label><input type="checkbox" name="kozmu" value="nincs közmű"> Nincs közmű</label>
 <label><input type="checkbox" name="kozmu" value="nem tudom"> Nem tudom</label>
 </div></div>
-<div><label>Megjegyzés (nem kötelező)<textarea name="megjegyzes" rows="3" placeholder="Bármi, amit érdemes tudnom a telekről"></textarea></label></div>
+<div><label>Megjegyzés <span class="req">*</span><textarea name="megjegyzes" required rows="3" placeholder="Bármi, amit érdemes tudnom a telekről"></textarea></label></div>
 <label style="font-weight:400"><input type="checkbox" required style="width:auto"> Elfogadom az adatkezelést, és hozzájárulok, hogy Kun István a megkeresésemre válaszoljon. <span class="req">*</span></label>
 <button class="btn gold" type="submit">Telek ajánlat elküldése</button>
 <div class="ok" id="telek-ok">Köszönöm! Megkaptam a telek adatlapját, hamarosan kereslek a részletekkel. – Kun István</div>
@@ -272,6 +272,7 @@ document.getElementById('urlap').addEventListener('submit',async e=>{
 });
 document.getElementById('telek-urlap').addEventListener('submit',async e=>{
  e.preventDefault();const f=new FormData(e.target);
+ if(!f.getAll('kozmu').length){alert('Kérlek jelölj be legalább egy közművet, vagy a „Nincs közmű” / „Nem tudom” lehetőséget.');return;}
  const kozmu=f.getAll('kozmu').join(', ');
  const body={access_key:'25df091d-cf1b-4262-a52c-145188d5861c',
   subject:'Telek ajánlat – '+(f.get('telepules')||''),
