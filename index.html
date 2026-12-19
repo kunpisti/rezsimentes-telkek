@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rezsimentes ECO Készházak – Telek + ház ajánlatok | Kun István</title>
+<meta name="description" content="Kulcsrakész, közel rezsimentes ECO készházak telekkel együtt, országszerte. Személyes kísérés a tervezéstől a kulcsátadásig. Kun István +36 20 286 3061">
+<link rel="icon" href="favicon.svg">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f7f2;color:#1c2b1a;line-height:1.55}
+header{background:linear-gradient(135deg,#14532d,#166534 55%,#b45309);color:#fff;padding:44px 20px 36px;text-align:center}
+header h1{font-size:clamp(26px,5vw,42px);line-height:1.15}
+header p{max-width:720px;margin:14px auto 0;font-size:17px;opacity:.95}
+.badge{display:inline-block;background:#fbbf24;color:#14532d;font-weight:700;border-radius:999px;padding:6px 16px;margin-bottom:16px;font-size:14px}
+.wrap{max-width:1180px;margin:0 auto;padding:24px 16px 60px}
+.filters{display:flex;flex-wrap:wrap;gap:12px;background:#fff;border-radius:16px;padding:16px;box-shadow:0 2px 10px rgba(0,0,0,.06);margin-bottom:22px}
+.filters label{font-size:13px;font-weight:600;display:block;margin-bottom:4px}
+.filters select{padding:10px;border:1px solid #cbd5c0;border-radius:10px;font-size:15px;background:#fff}
+.count{font-weight:700;align-self:flex-end;padding-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:20px}
+.card{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 3px 14px rgba(0,0,0,.08);cursor:pointer;transition:transform .15s}
+.card:hover{transform:translateY(-3px)}
+.card img{width:100%;height:190px;object-fit:cover;display:block}
+.card .body{padding:16px}
+.card h3{font-size:20px}
+.price{font-size:22px;font-weight:800;color:#166534;margin:6px 0}
+.meta{color:#475569;font-size:14.5px}
+.tag{display:inline-block;background:#dcfce7;color:#14532d;border-radius:999px;padding:2px 10px;font-size:12.5px;font-weight:700;margin-top:8px}
+.btn{display:inline-block;background:#166534;color:#fff;border:0;border-radius:12px;padding:13px 24px;font-size:16px;font-weight:700;cursor:pointer;text-decoration:none}
+.btn.gold{background:#d97706}
+section.box{background:#fff;border-radius:18px;padding:28px 22px;margin-top:34px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+section.box h2{margin-bottom:12px}
+form{display:grid;gap:14px;max-width:560px}
+form label{font-weight:600;font-size:14.5px}
+form input,form select,form textarea{width:100%;padding:12px;border:1px solid #cbd5c0;border-radius:10px;font-size:16px;margin-top:4px}
+.req{color:#dc2626}
+.note{font-size:13.5px;color:#64748b}
+#modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:50;overflow:auto;padding:18px}
+.modal-in{background:#fff;max-width:820px;margin:24px auto;border-radius:20px;padding:24px;position:relative}
+.modal-in img.main{width:100%;border-radius:14px;max-height:440px;object-fit:cover}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.thumbs img{width:92px;height:64px;object-fit:cover;border-radius:8px;cursor:pointer}
+.close{position:absolute;top:12px;right:14px;background:#14532d;color:#fff;border:0;width:38px;height:38px;border-radius:50%;font-size:20px;cursor:pointer}
+footer{background:#14532d;color:#e7f5e9;text-align:center;padding:30px 18px}
+footer a{color:#fbbf24}
+.ok{display:none;background:#dcfce7;border-radius:12px;padding:16px;font-weight:600}
+</style>
+</head>
+<body>
+<header>
+<div class="badge">Telek + kulcsrakész ház egyben</div>
+<h1>Rezsimentes ECO Készházak<br>országos ajánlatai</h1>
+<p>Közel nulla rezsi, hőszivattyú, napelem, kulcsrakész átadás. Én, Kun István kísérlek végig személyesen a tervezéstől a kulcsátadásig – nem call-center.</p>
+<p style="margin-top:18px"><a class="btn gold" href="#ajanlatok">Ajánlatok megnézése</a> <a class="btn" href="tel:+36202863061">📞 +36 20 286 3061</a></p>
+</header>
+
+<div class="wrap" id="ajanlatok">
+<div class="filters">
+<div><label for="fTelepules">Település</label><select id="fTelepules"><option value="">Összes település</option></select></div>
+<div><label for="fAr">Ár</label><select id="fAr">
+<option value="">Összes ár</option><option value="0-55000000">55 M Ft alatt</option>
+<option value="55000000-70000000">55–70 M Ft</option><option value="70000000-85000000">70–85 M Ft</option>
+<option value="85000000-999999999">85 M Ft felett</option></select></div>
+<div><label for="fSzoba">Szobák</label><select id="fSzoba"><option value="">Mind</option><option value="3">3 szoba</option><option value="4">4 szoba</option></select></div>
+<div class="count" id="count"></div>
+</div>
+<div class="grid" id="grid"></div>
+<p class="note" style="margin-top:14px">A képek a megépítendő ház látványtervei, alaprajzai és típusház-belsők. Az árak bruttó, telekkel együtt értendők, a támogatás feltételeiről személyesen tájékoztatlak.</p>
+
+<section class="box">
+<h2>🎬 Nézd meg videón is</h2>
+<p><a href="https://youtu.be/P2lqVJAT5gc" target="_blank" rel="noopener">Rezsimentes ECO Készház bemutató videó</a></p>
+</section>
+
+<section class="box" id="kapcsolat">
+<h2>Érdekel valamelyik ajánlat?</h2>
+<p><strong>Kun István</strong> | Fiókvezető – Rezsimentor Hungary Zrt.<br>
+📞 <a href="tel:+36202863061">+36 20 286 3061</a> · ✉️ <a href="mailto:rezsimenteskeszhaz@gmail.com">rezsimenteskeszhaz@gmail.com</a><br>
+Az egész ország területén dolgozunk.</p>
+<p style="margin:14px 0">Vagy kérj visszahívást űrlapon – a <span class="req">*</span> jelölt mezők kitöltése kötelező:</p>
+<form id="urlap">
+<div><label>Név <span class="req">*</span><input name="nev" required autocomplete="name"></label></div>
+<div><label>Telefonszám <span class="req">*</span><input name="telefon" required type="tel" autocomplete="tel"></label></div>
+<div><label>E-mail <span class="req">*</span><input name="email" required type="email" autocomplete="email"></label></div>
+<div><label>Melyik ajánlat érdekel?<select name="ajanlat" id="fAjanlat"><option value="">Még nem tudom</option></select></label></div>
+<div><label>Üzenet (nem kötelező)<textarea name="uzenet" rows="3"></textarea></label></div>
+<label style="font-weight:400"><input type="checkbox" required style="width:auto"> Elfogadom az adatkezelést, és hozzájárulok, hogy Kun István a megkeresésemre válaszoljon. <span class="req">*</span></label>
+<button class="btn" type="submit">Visszahívást kérek</button>
+<div class="ok" id="ok">Köszönöm! Megkaptam az üzeneted, hamarosan kereslek. – Kun István</div>
+</form>
+</section>
+</div>
+
+<footer>Kun István | Fiókvezető – Rezsimentor Hungary Zrt. · <a href="tel:+36202863061">+36 20 286 3061</a> · rezsimenteskeszhaz@gmail.com<br>Rezsimentes ECO Készházak – közel nulla rezsi, kulcsrakészen.</footer>
+
+<div id="modal"><div class="modal-in">
+<button class="close" onclick="bezar()" aria-label="Bezárás">×</button>
+<div id="modalBody"></div>
+</div></div>
+
+<script src="kepek.js"></script>
+<script>
+const GALERIA={
+ l01:[KEPEK['l01-1'],KEPEK['l01-2'],KEPEK['l01-3'],KEPEK['l01-alaprajz']],
+ l12:[KEPEK['l12-1'],KEPEK['l12-2'],KEPEK['l12-konyha'],KEPEK['l12-nappali'],KEPEK['l12-alaprajz']],
+ fanni:[KEPEK['fanni-1'],KEPEK['fanni-2'],KEPEK['fanni-eloter'],KEPEK['fanni-szoba'],KEPEK['fanni-alaprajz']],
+ kompakt:[KEPEK['kompakt-1'],KEPEK['kompakt-2'],KEPEK['kompakt-nappali']]};
+const TIPUS={l01:'ECO L01 típusház',l12:'ECO L12 típusház',fanni:'Fanni típusház',kompakt:'Kompakt ECO típusház'};
+const ADAT=[
+['Heréd',47600000,59,675,3,'kompakt','35153234'],['Csongrád',47600000,59,1054,3,'kompakt','35429240'],
+['Pápateszér',49350000,52,533,3,'kompakt','35723843'],['Bakonybánk',49770000,52,2698,3,'kompakt','35723823'],
+['Karcag',54390000,61,614,3,'l01','35723795'],['Nagydém',54600000,61,898,3,'l01','35723851'],
+['Lázi',55650000,61,2928,3,'l01','35723865'],['Ácsteszér',55650000,61,2511,3,'l01','35723807'],
+['Heréd',56640000,70,600,4,'l01','35123080'],['Bakonypéterd',60900000,61,900,3,'l01','35724496'],
+['Heréd',76170000,96,900,4,'fanni','35123368'],['Heréd',77620000,94,675,4,'fanni','35122913'],
+['Szerecseny',78750000,114,3003,4,'l12','35723898'],['Bakonyszentiván',84000000,96,7885,4,'fanni','35723875'],
+['Hajdúszoboszló',94500000,114,545,4,'l12','35723764'],['Székesfehérvár',95550000,96,400,4,'fanni','35723834']];
+const fmt=n=>n.toLocaleString('hu-HU')+' Ft';
+const grid=document.getElementById('grid');
+const telepulesek=[...new Set(ADAT.map(a=>a[0]))].sort((a,b)=>a.localeCompare(b,'hu'));
+telepulesek.forEach(t=>{const o=document.createElement('option');o.value=t;o.textContent=t;fTelepules.appendChild(o);});
+ADAT.forEach(a=>{const o=document.createElement('option');o.value=a[0]+' – '+fmt(a[1]);o.textContent=a[0]+' – '+fmt(a[1])+' ('+a[2]+' m²)';fAjanlat.appendChild(o);});
+function leiras(a){return 'Energiahatékony, közel rezsimentes családi otthon '+a[0]+' településen. A '+TIPUS[a[5]]+' '+a[2]+' m² hasznos alapterületű, '+a[4]+' szobás, amerikai konyhás nappalival és terasszal épül fel a '+a[3].toLocaleString('hu-HU')+' m²-es telken. Fűtés hőszivattyúval és hűtő-fűtő klímával, napelemmel, vastag szigeteléssel, gáz nélkül, közel nulla rezsivel. A kulcsrakész ár a telekkel együtt értendő. A képek látványtervek és alaprajzok. Személyesen végigkísérem az építkezést a tervezéstől a kulcsátadásig.';}
+function render(){
+ const t=fTelepules.value,ar=fAr.value,sz=fSzoba.value;
+ const lista=ADAT.filter(a=>(!t||a[0]===t)&&(!sz||a[4]==sz)&&(!ar||(a[1]>=+ar.split('-')[0]&&a[1]<+ar.split('-')[1])));
+ count.textContent=lista.length+' ajánlat';
+ grid.innerHTML=lista.map(a=>{const i=ADAT.indexOf(a);return `<article class="card" onclick="nyit(${i})">
+ <img src="${GALERIA[a[5]][0]}" alt="${a[0]} – ${TIPUS[a[5]]} látványterv" loading="lazy"><div class="body">
+ <h3>${a[0]}</h3><div class="price">${fmt(a[1])}</div>
+ <div class="meta">🏠 ${a[2]} m² ház · 🌳 ${a[3].toLocaleString('hu-HU')} m² telek · 🛏️ ${a[4]} szoba</div>
+ <span class="tag">${TIPUS[a[5]]} · látványterv</span></div></article>`;}).join('')||'<p>Nincs ilyen ajánlat, próbálj másik szűrőt.</p>';
+}
+[fTelepules,fAr,fSzoba].forEach(e=>e.addEventListener('change',render));render();
+function nyit(i){const a=ADAT[i];
+ modalBody.innerHTML=`<h2 style="padding-right:44px">${a[0]} – ${TIPUS[a[5]]}</h2>
+ <div class="price">${fmt(a[1])}</div>
+ <p class="meta">🏠 ${a[2]} m² ház · 🌳 ${a[3].toLocaleString('hu-HU')} m² telek · 🛏️ ${a[4]} szoba · kulcsrakész, telekkel</p>
+ <img class="main" id="mainImg" src="${GALERIA[a[5]][0]}" alt="${a[0]} látványterv">
+ <div class="thumbs">${GALERIA[a[5]].map(k=>`<img src="${k}" onclick="mainImg.src='${k}'" alt="kép">`).join('')}</div>
+ <p>${leiras(a)}</p>
+ <p style="margin-top:12px">🎬 <a href="https://youtu.be/P2lqVJAT5gc" target="_blank" rel="noopener">Bemutató videó</a></p>
+ <p style="margin-top:16px"><a class="btn gold" href="#kapcsolat" onclick="bezar();fAjanlat.selectedIndex=${i+1}">Ezt kérem – visszahívást kérek</a>
+ <a class="btn" href="tel:+36202863061">📞 +36 20 286 3061</a></p>`;
+ modal.style.display='block';document.body.style.overflow='hidden';}
+function bezar(){modal.style.display='none';document.body.style.overflow='';}
+modal.addEventListener('click',e=>{if(e.target===modal)bezar();});
+document.getElementById('urlap').addEventListener('submit',async e=>{
+ e.preventDefault();const f=new FormData(e.target);
+ const body={access_key:'25df091d-cf1b-4262-a52c-145188d5861c',subject:'Telek+ház ajánlat érdeklődés – '+ (f.get('ajanlat')||'általános'),
+  from_name:'Rezsimentes Telkek oldal',nev:f.get('nev'),telefon:f.get('telefon'),email:f.get('email'),
+  ajanlat:f.get('ajanlat'),uzenet:f.get('uzenet')};
+ const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body)});
+ const j=await r.json();
+ if(j.success){ok.style.display='block';e.target.reset();}else{alert('Hiba történt, kérlek hívj: +36 20 286 3061');}
+});
+</script>
+</body>
+</html>
