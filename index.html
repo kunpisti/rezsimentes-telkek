@@ -246,13 +246,13 @@ GALERIA.fanni96=GALERIA.fanni;GALERIA.l12haz=GALERIA.l12;
 const TIPUS={l01:'ECO L01 típusház',l12:'ECO L12 típusház',fanni:'Fanni típusház',kompakt:'Kompakt ECO típusház',hered59:'',hered70:'',fanni96:'',l12haz:''};
 const ADAT=[
 ['Heréd',47600000,59,675,3,'hered59','35153234'],['Csongrád',47600000,59,1054,3,'hered59','35429240'],
-['Pápateszér',49350000,52,533,3,'kompakt','35723843'],['Bakonybánk',49770000,52,2698,3,'kompakt','35723823'],
-['Karcag',54390000,61,614,3,'l01','35723795'],['Nagydém',54600000,61,898,3,'l01','35723851'],
-['Lázi',55650000,61,2928,3,'l01','35723865'],['Ácsteszér',55650000,61,2511,3,'l01','35723807'],
-['Heréd',56640000,70,600,4,'hered70','35123080'],['Bakonypéterd',60900000,61,900,3,'l01','35724496'],
-['Heréd',76170000,96,900,4,'fanni96','35123368'],['Heréd',77620000,94,675,4,'l12haz','35122913'],
+['Hajdúszoboszló',94500000,114,545,4,'l12','35723764'],['Bakonypéterd',60900000,61,900,3,'l01','35724496'],
 ['Szerecseny',78750000,114,3003,4,'l12','35723898'],['Bakonyszentiván',84000000,96,7885,4,'fanni','35723875'],
-['Hajdúszoboszló',94500000,114,545,4,'l12','35723764'],['Székesfehérvár',95550000,96,400,4,'fanni','35723834']];
+['Lázi',55650000,61,2928,3,'l01','35723865'],['Nagydém',54600000,61,898,3,'l01','35723851'],
+['Pápateszér',49350000,52,533,3,'kompakt','35723843'],['Székesfehérvár',95550000,96,400,4,'fanni','35723834'],
+['Bakonybánk',49770000,52,2698,3,'kompakt','35723823'],['Ácsteszér',55650000,61,2511,3,'l01','35723807'],
+['Karcag',54390000,61,614,3,'l01','35723795'],['Heréd',76170000,96,900,4,'fanni96','35123368'],
+['Heréd',56640000,70,600,4,'hered70','35123080'],['Heréd',77620000,94,675,4,'l12haz','35122913']];
 const fmt=n=>n.toLocaleString('hu-HU')+' Ft';
 const grid=document.getElementById('grid');
 const telepulesek=[...new Set(ADAT.map(a=>a[0]))].sort((a,b)=>a.localeCompare(b,'hu'));
