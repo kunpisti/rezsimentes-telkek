@@ -239,15 +239,18 @@ const GALERIA={
  l01:[KEPEK['l01-1'],KEPEK['l01-2'],KEPEK['l01-3'],KEPEK['l01-alaprajz']],
  l12:[KEPEK['l12-1'],KEPEK['l12-2'],KEPEK['l12-konyha'],KEPEK['l12-nappali'],KEPEK['l12-alaprajz']],
  fanni:[KEPEK['fanni-1'],KEPEK['fanni-2'],KEPEK['fanni-eloter'],KEPEK['fanni-szoba'],KEPEK['fanni-alaprajz']],
- kompakt:[KEPEK['l01-4'],KEPEK['l01-2'],KEPEK['l01-3']]};
-const TIPUS={l01:'ECO L01 típusház',l12:'ECO L12 típusház',fanni:'Fanni típusház',kompakt:'Kompakt ECO típusház'};
+ kompakt:[KEPEK['kompakt-2'],KEPEK['kompakt-1'],KEPEK['kompakt-3'],KEPEK['kompakt-4']],
+ hered59:[KEPEK['hered59-1']],
+ hered70:[KEPEK['hered70-1'],KEPEK['hered70-2'],KEPEK['hered70-3']]};
+GALERIA.fanni96=GALERIA.fanni;GALERIA.l12haz=GALERIA.l12;
+const TIPUS={l01:'ECO L01 típusház',l12:'ECO L12 típusház',fanni:'Fanni típusház',kompakt:'Kompakt ECO típusház',hered59:'',hered70:'',fanni96:'',l12haz:''};
 const ADAT=[
-['Heréd',47600000,59,675,3,'kompakt','35153234'],['Csongrád',47600000,59,1054,3,'kompakt','35429240'],
+['Heréd',47600000,59,675,3,'hered59','35153234'],['Csongrád',47600000,59,1054,3,'hered59','35429240'],
 ['Pápateszér',49350000,52,533,3,'kompakt','35723843'],['Bakonybánk',49770000,52,2698,3,'kompakt','35723823'],
 ['Karcag',54390000,61,614,3,'l01','35723795'],['Nagydém',54600000,61,898,3,'l01','35723851'],
 ['Lázi',55650000,61,2928,3,'l01','35723865'],['Ácsteszér',55650000,61,2511,3,'l01','35723807'],
-['Heréd',56640000,70,600,4,'l01','35123080'],['Bakonypéterd',60900000,61,900,3,'l01','35724496'],
-['Heréd',76170000,96,900,4,'fanni','35123368'],['Heréd',77620000,94,675,4,'fanni','35122913'],
+['Heréd',56640000,70,600,4,'hered70','35123080'],['Bakonypéterd',60900000,61,900,3,'l01','35724496'],
+['Heréd',76170000,96,900,4,'fanni96','35123368'],['Heréd',77620000,94,675,4,'l12haz','35122913'],
 ['Szerecseny',78750000,114,3003,4,'l12','35723898'],['Bakonyszentiván',84000000,96,7885,4,'fanni','35723875'],
 ['Hajdúszoboszló',94500000,114,545,4,'l12','35723764'],['Székesfehérvár',95550000,96,400,4,'fanni','35723834']];
 const fmt=n=>n.toLocaleString('hu-HU')+' Ft';
@@ -255,20 +258,20 @@ const grid=document.getElementById('grid');
 const telepulesek=[...new Set(ADAT.map(a=>a[0]))].sort((a,b)=>a.localeCompare(b,'hu'));
 telepulesek.forEach(t=>{const o=document.createElement('option');o.value=t;o.textContent=t;fTelepules.appendChild(o);});
 ADAT.forEach(a=>{const o=document.createElement('option');o.value=a[0]+' – '+fmt(a[1]);o.textContent=a[0]+' – '+fmt(a[1])+' ('+a[2]+' m²)';fAjanlat.appendChild(o);});
-function leiras(a){return 'Energiahatékony, közel rezsimentes családi otthon '+a[0]+' településen. A '+TIPUS[a[5]]+' '+a[2]+' m² hasznos alapterületű, '+a[4]+' szobás, amerikai konyhás nappalival és terasszal épül fel a '+a[3].toLocaleString('hu-HU')+' m²-es telken. Fűtés hőszivattyúval és hűtő-fűtő klímával, napelemmel, vastag szigeteléssel, gáz nélkül, közel nulla rezsivel. A kulcsrakész ár a telekkel együtt értendő. A képek látványtervek és alaprajzok. Személyesen végigkísérem az építkezést a tervezéstől a kulcsátadásig.';}
+function leiras(a){return 'Energiahatékony, közel rezsimentes családi otthon '+a[0]+' településen. '+(TIPUS[a[5]]?'A '+TIPUS[a[5]]+' ':'A ház ')+a[2]+' m² hasznos alapterületű, '+a[4]+' szobás, amerikai konyhás nappalival és terasszal épül fel a '+a[3].toLocaleString('hu-HU')+' m²-es telken. Fűtés hőszivattyúval és hűtő-fűtő klímával, napelemmel, vastag szigeteléssel, gáz nélkül, közel nulla rezsivel. A kulcsrakész ár a telekkel együtt értendő. A képek látványtervek és alaprajzok. Személyesen végigkísérem az építkezést a tervezéstől a kulcsátadásig.';}
 function render(){
  const t=fTelepules.value,ar=fAr.value,sz=fSzoba.value;
  const lista=ADAT.filter(a=>(!t||a[0]===t)&&(!sz||a[4]==sz)&&(!ar||(a[1]>=+ar.split('-')[0]&&a[1]<+ar.split('-')[1])));
  count.textContent=lista.length+' ajánlat';
  grid.innerHTML=lista.map(a=>{const i=ADAT.indexOf(a);return `<article class="card" onclick="nyit(${i})">
- <img src="${GALERIA[a[5]][0]}" alt="${a[0]} – ${TIPUS[a[5]]} látványterv" loading="lazy"><div class="body">
+ <img src="${GALERIA[a[5]][0]}" alt="${a[0]} látványterv" loading="lazy"><div class="body">
  <h3>${a[0]}</h3><div class="price">${fmt(a[1])}</div>
  <div class="meta">🏠 ${a[2]} m² ház · 🌳 ${a[3].toLocaleString('hu-HU')} m² telek · 🛏️ ${a[4]} szoba</div>
- <span class="tag">${TIPUS[a[5]]} · látványterv</span></div></article>`;}).join('')||'<p>Nincs ilyen ajánlat, próbálj másik szűrőt.</p>';
+ <span class="tag">${TIPUS[a[5]]?TIPUS[a[5]]+' · látványterv':'látványterv'}</span></div></article>`;}).join('')||'<p>Nincs ilyen ajánlat, próbálj másik szűrőt.</p>';
 }
 [fTelepules,fAr,fSzoba].forEach(e=>e.addEventListener('change',render));render();
 function nyit(i){const a=ADAT[i];
- modalBody.innerHTML=`<h2 style="padding-right:44px">${a[0]} – ${TIPUS[a[5]]}</h2>
+ modalBody.innerHTML=`<h2 style="padding-right:44px">${a[0]}${TIPUS[a[5]]?' – '+TIPUS[a[5]]:''}</h2>
  <div class="price">${fmt(a[1])}</div>
  <p class="meta">🏠 ${a[2]} m² ház · 🌳 ${a[3].toLocaleString('hu-HU')} m² telek · 🛏️ ${a[4]} szoba · kulcsrakész, telekkel</p>
  <img class="main" id="mainImg" src="${GALERIA[a[5]][0]}" alt="${a[0]} látványterv">
