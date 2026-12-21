@@ -7,7 +7,7 @@ export default async function handler(req, res) {
     const nums = [...svg.matchAll(/>(\d+)</g)].map(m => parseInt(m[1], 10));
     const visits = nums.length ? Math.max(...nums) : 1;
     res.setHeader('Cache-Control', 'no-store');
-    res.status(200).json({ value: 525 + visits });
+    res.status(200).json({ value: 521 + visits });
   } catch (e) {
     res.status(200).json({ value: 526 });
   }
