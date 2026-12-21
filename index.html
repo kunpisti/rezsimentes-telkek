@@ -215,6 +215,7 @@ Az egész ország területén dolgozunk.</p>
 </div>
 
 <footer>
+<div id="counter" style="font-size:14px;color:#cfe0d4;margin-bottom:12px"></div>
 <p>Kun István | Fiókvezető – Rezsimentor Hungary Zrt. · <a href="tel:+36202863061">+36 20 286 3061</a> · <a href="mailto:rezsimenteskeszhaz@gmail.com">rezsimenteskeszhaz@gmail.com</a><br>Rezsimentes ECO Készházak – közel nulla rezsi, kulcsrakészen.</p>
 <section class="privacy" id="adatkezeles" aria-labelledby="adatkezeles-cim">
 <h2 id="adatkezeles-cim">Adatkezelés és impresszum</h2>
@@ -308,6 +309,9 @@ document.getElementById('telek-urlap').addEventListener('submit',async e=>{
  if(j.success){document.getElementById('telek-ok').style.display='block';e.target.reset();}
  else{alert('Hiba történt, kérlek hívj: +36 20 286 3061');}
 });
+</script>
+<script>
+fetch('/api/szamlalo').then(r=>r.json()).then(d=>{if(d&&d.value)document.getElementById('counter').textContent='👀 Eddig '+d.value+' látogató nézte meg ezt az oldalt.';}).catch(()=>{});
 </script>
 </body>
 </html>
