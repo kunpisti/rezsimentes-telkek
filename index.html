@@ -263,7 +263,7 @@ function leiras(a){return 'Energiahatékony, közel rezsimentes családi otthon 
 function render(){
  const t=fTelepules.value,ar=fAr.value,sz=fSzoba.value;
  const lista=ADAT.filter(a=>(!t||a[0]===t)&&(!sz||a[4]==sz)&&(!ar||(a[1]>=+ar.split('-')[0]&&a[1]<+ar.split('-')[1])));
- count.textContent=lista.length+' ajánlat';
+ count.textContent='Ajánlatok';
  grid.innerHTML=lista.map(a=>{const i=ADAT.indexOf(a);return `<article class="card" onclick="nyit(${i})">
  <img src="${GALERIA[a[5]][0]}" alt="${a[0]} látványterv" loading="lazy"><div class="body">
  <h3>${a[0]}</h3><div class="price">${fmt(a[1])}</div>
